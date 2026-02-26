@@ -1,10 +1,10 @@
 # Services
 
-All services are Swift **actors** for thread safety.
+All services live in `BookShelf/Services/`.
 
 ## GoogleBooksService
 
-Direct client for the [Google Books API](https://developers.google.com/books/docs/v1/using).
+Swift **actor** client for the [Google Books API](https://developers.google.com/books/docs/v1/using).
 
 **Base URL**: `https://www.googleapis.com/books/v1/volumes`
 
@@ -24,7 +24,7 @@ Direct client for the [Google Books API](https://developers.google.com/books/doc
 
 ## BookAPIService
 
-Orchestration layer that combines multiple search backends with relevance scoring.
+**Actor** orchestration layer that combines multiple search backends with relevance scoring.
 
 ### `smartSearch(query:author:)`
 
@@ -60,7 +60,7 @@ Results are ranked by a point system:
 
 ## ImageCacheService
 
-Two-tier cache for book cover images.
+**Actor** with two-tier cache for book cover images.
 
 ### Memory Cache
 - In-memory dictionary with ordered keys
@@ -73,11 +73,23 @@ Two-tier cache for book cover images.
 - `cacheSize()` returns total bytes on disk
 - `clearCache()` removes all cached files
 
-### `CachedAsyncImage` View
+## NotificationService
 
-SwiftUI component that handles the full image loading lifecycle:
-1. Check memory cache
-2. Check disk cache
-3. Download from URL
-4. Cache in both tiers
-5. Display with placeholder fallback
+`@MainActor` singleton (`NotificationService.shared`) for scheduling local push notifications via `UserNotifications`.
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| `requestPermission()` | Async request for notification authorization |
+| `scheduleDailyReminder(hour:minute:)` | Repeating calendar trigger, id: `"dailyReadingReminder"` |
+| `cancelDailyReminder()` | Removes pending daily reminder |
+| `scheduleStreakReminderIfNeeded(currentStreak:hasReadToday:)` | One-shot at 9 PM if streak > 0 and hasn't read today, id: `"streakProtection"` |
+| `cancelStreakReminder()` | Removes pending streak reminder |
+
+### Integration Points
+
+- **After progress update**: Streak reminder cancelled (user just read)
+- **App launch** (`ContentView.task`): Reschedule streak reminder if enabled
+- **StatsView toggles**: Schedule/cancel methods called on toggle changes
+- **Settings storage**: `@AppStorage` keys — `reminderEnabled`, `reminderHour`, `reminderMinute`, `streakReminderEnabled`

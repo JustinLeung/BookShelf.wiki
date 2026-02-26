@@ -6,12 +6,13 @@ BookShelf is an iOS app that lets you scan book covers and barcodes to build a p
 
 - [[Architecture]] — MVVM structure, actors, data flow
 - [[Project Structure]] — Directory layout and file guide
-- [[Models]] — Book, ReadStatus, BookSearchResult
+- [[Models]] — Book, ReadStatus, ReadingProgressEntry, ReadingGoal, BookSearchResult
 - [[Views]] — UI components and navigation
-- [[Services]] — API clients, search orchestration, image caching
+- [[Services]] — API clients, search orchestration, image caching, notifications
 - [[Scanning & OCR]] — Barcode detection and cover text recognition
-- [[Build System]] — XcodeGen, SwiftLint, CI/CD
-- [[Testing]] — Swift Testing setup and test suites
+- [[Build System]] — Xcode project, SwiftLint, CI/CD
+- [[Testing]] — XCTest setup and test suites
+- [[Future Features]] — Planned enhancements with implementation details
 
 ## Quick Facts
 
@@ -21,7 +22,7 @@ BookShelf is an iOS app that lets you scan book covers and barcodes to build a p
 | **Language** | Swift 5 |
 | **UI** | SwiftUI |
 | **Persistence** | SwiftData |
+| **Notifications** | UserNotifications |
 | **Dependencies** | None (Apple frameworks only) |
-| **Build Tool** | XcodeGen |
 | **CI** | GitHub Actions |
-| **Tests** | Swift Testing |
+| **Tests** | XCTest (84 tests) |
