@@ -13,6 +13,7 @@ BookShelf/
 │   ├── Views/
 │   │   ├── BookshelfView.swift       # Library grid
 │   │   ├── BookDetailView.swift      # Book detail modal
+│   │   ├── OnboardingView.swift      # First-launch onboarding flow
 │   │   ├── ScannerView.swift         # Barcode & OCR scanning
 │   │   └── ManualSearchView.swift    # ISBN/title search
 │   │

@@ -1,5 +1,19 @@
 # Views
 
+## OnboardingView
+
+Three-screen onboarding flow presented as a `.fullScreenCover` on first launch.
+
+- **Screen 1 — Welcome**: Introduces the app with three feature bullets (scan, search, track)
+- **Screen 2 — Add Books**: Highlights barcode scanning, cover OCR, and manual search
+- **Screen 3 — Track Reading**: Highlights read statuses and star ratings
+
+**Navigation**: Swipeable paged `TabView` with dot indicators. "Next" + "Skip" on pages 1–2, "Get Started" on page 3.
+
+**Persistence**: `@AppStorage("hasCompletedOnboarding")` flag ensures onboarding shows only once. Skip and Get Started both set the flag to `true`.
+
+**Helper view**: `OnboardingPageView` is a reusable page component taking an icon, title, subtitle, and feature list.
+
 ## ContentView
 
 Root view with a `TabView` providing three tabs:
@@ -10,7 +24,7 @@ Root view with a `TabView` providing three tabs:
 | Scan | `barcode.viewfinder` | `ScannerView` |
 | Search | `magnifyingglass` | `ManualSearchView` |
 
-Sets up the `BookshelfViewModel` and injects the SwiftData `ModelContext` on appear.
+Sets up the `BookshelfViewModel` and injects the SwiftData `ModelContext` on appear. Presents `OnboardingView` as a `.fullScreenCover` when `hasCompletedOnboarding` is `false`.
 
 ## BookshelfView
 

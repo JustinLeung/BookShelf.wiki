@@ -26,6 +26,16 @@ BookShelf uses the **Swift Testing** framework (`import Testing`) with `@testabl
 | `audibleURL` | Title is percent-encoded in search URL |
 | `defaultReadStatus` | New books default to `.wantToRead` |
 
+### Onboarding (3 tests)
+
+| Test | Validates |
+|------|-----------|
+| `defaultValue` | `hasCompletedOnboarding` defaults to `false` in fresh `UserDefaults` |
+| `persistsTrue` | Setting to `true` persists across reads |
+| `canReset` | Can be reset back to `false` after being set to `true` |
+
+Uses isolated `UserDefaults` suites per test for test isolation.
+
 ### BookSearchResult (2 tests)
 
 | Test | Validates |

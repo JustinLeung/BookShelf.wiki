@@ -7,7 +7,8 @@ BookShelf follows the **MVVM** (Model-View-ViewModel) pattern with **actor-based
 ```
 ┌─────────────────────────────────────────────┐
 │                   Views                      │
-│  ContentView · BookshelfView · ScannerView   │
+│  ContentView · OnboardingView                │
+│  BookshelfView · ScannerView                 │
 │  BookDetailView · ManualSearchView           │
 ├─────────────────────────────────────────────┤
 │               ViewModel                      │
